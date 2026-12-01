@@ -66,6 +66,9 @@ jobs:
           tags: mcp-postgres-sheets:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # Rebuild the runtime stage every time so its `apt-get upgrade` picks up new Debian
+          # security fixes (a cached layer would keep old packages and fail the Trivy gate).
+          no-cache-filters: runtime
       - name: image runs as non-root and starts
         run: |
           test "$(docker image inspect mcp-postgres-sheets:ci --format '{{.Config.User}}')" = "10001:10001"
