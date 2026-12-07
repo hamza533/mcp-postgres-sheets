@@ -25,7 +25,7 @@ jobs:
       version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.9.30"
       - run: uv python install
@@ -51,7 +51,7 @@ jobs:
       id-token: write  # trusted publishing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.9.30"
       - run: uv build
@@ -136,7 +136,7 @@ jobs:
           # shellcheck disable=SC2016  # the backticks are Markdown, not command substitution
           printf '\n**PyPI:** https://pypi.org/project/mcp-postgres-sheets/%s/\n**Image:** `ghcr.io/%s/mcp-postgres-sheets:%s`\n' \
             "${{ needs.verify.outputs.version }}" "${{ github.repository_owner }}" "${{ needs.verify.outputs.version }}" >> release-notes.md
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           body_path: release-notes.md
 
