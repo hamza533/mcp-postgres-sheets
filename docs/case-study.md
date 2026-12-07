@@ -1,28 +1,42 @@
-# Upwork case study (draft)
+# Case study: MCP Server for PostgreSQL & Google Sheets
 
-**Title:** Safe AI access to company data — an audited MCP server for PostgreSQL and Google Sheets
+**An open-source Model Context Protocol server that lets Claude, ChatGPT and Cursor answer questions from a company's database and spreadsheets, without the power to change or leak data.**
 
-## Problem
-Teams want to ask an AI assistant "what were last month's top customers?" about their own database and
-spreadsheets, but won't give it unrestricted credentials: one bad query or prompt injection could change
-data, leak tables it shouldn't see, or run up load.
+Open source (MIT) · designed and built by Hamza Alam Khan with an AI-assisted workflow (Claude Code) · Nov 2026 · [README](../README.md) · [Evaluation](../eval/results.md) · [Decisions](DECISIONS.md)
 
-## Solution
-An open-source Model Context Protocol server that Claude, ChatGPT and Cursor connect to. It is read-only by
-default and layers five independent defences — OAuth scopes, allow-lists, a SQL parser that only lets a
-single SELECT through, READ ONLY transactions with timeouts and row caps, and a read-only database role.
-Every tool call is written to a JSON audit log. It runs locally over stdio or as a stateless HTTPS service
-behind the company's identity provider (Microsoft Entra ID), with a production profile on Azure.
+## The problem
+
+Teams want to ask an AI assistant "who were our top customers last quarter?" about their own data, but won't hand it database credentials: one bad query or a prompt injection could change data, read tables it shouldn't, or overload the database.
+
+## What I built
+
+An MCP server with 8 tools for PostgreSQL and Google Sheets. It runs locally over stdio, or as a stateless HTTPS service behind the company's own identity provider (Entra ID, Okta, Auth0, Keycloak). It is read-only by default, and every tool call, including rejected ones, writes one JSON audit line with the caller, tool, redacted arguments, duration and outcome. A Next.js docs site documents every tool from the server's own tool list.
+
+## Key decisions
+
+- **Five independent safety layers**: OAuth scopes, allow-lists, a SQL check, read-only transactions with timeouts and row caps, and a read-only database role. The database role alone prevents any write; the others limit what can be read and how much.
+- **A real SQL parser (sqlglot) instead of regex**, because only a parser can tell a single SELECT from multi-statements, data-modifying CTEs or `SELECT INTO`.
+- **Write tools are not registered in read-only mode**, so the AI never sees them, rather than seeing them and being refused.
+- **OAuth 2.1 resource server**, as the MCP authorization spec requires, validated against the identity provider's JWKS.
+- **No ORM**: the server owns no tables; psycopg 3 with server-side cursors enforces the row cap.
+
+## Challenges
+
+- **Bypass techniques**: comment injection, CTE tricks, unsafe functions such as `pg_sleep` and `dblink`, catalog access and runaway queries each became a test case in the safety suite.
+- **Testing remote mode without a cloud account**: a Keycloak container in Docker Compose issues real tokens for the end-to-end checks.
+- **Keeping the security scan green**: the Docker build now always reinstalls Debian security updates instead of reusing a cached layer.
+
+## Results
+
+- 73/73 attack and misuse attempts blocked in the CI safety suite
+- 236 pytest tests (unit, real Postgres, MCP protocol, stdio, HTTP with OAuth) and 18 Playwright tests
+- Remote mode verified end to end with a real identity provider: 13/13 checks
+- Latency p50/p95: 26/30 ms for the slowest tool, 12/15 ms for a top-5-revenue join
 
 ## Stack
-Python 3.12 · official MCP SDK (FastMCP) · psycopg 3 · sqlglot · Google Sheets API · Pydantic v2 ·
-OAuth 2.1 resource server (JWT/JWKS) · Docker · Azure Container Apps + Key Vault + managed identity +
-Application Insights (Bicep) · GitHub Actions (CI, CodeQL, Trivy, trusted publishing) · Next.js + shadcn/ui
-docs site. Reasons for each choice: `docs/DECISIONS.md`.
 
-## Result
-- 8 tools; **73/73** attack and misuse attempts blocked in the CI safety suite.
-- p95 latency under **50 ms** per tool call against the sample database.
-- Remote mode verified end to end with a real identity provider (13/13 checks).
-- Natural-language task success: *fill in from `eval/results.md` after `make eval` with a Gemini key.*
-- Published on PyPI (`uvx mcp-postgres-sheets`) and the MCP Registry: *links after the first release.*
+Python 3.12, official MCP SDK (FastMCP), psycopg 3, sqlglot, Google Sheets API, Pydantic v2, PyJWT, Docker, GitHub Actions (CI, CodeQL, Trivy, trusted publishing), Azure Container Apps with Key Vault and managed identity (Bicep), Next.js and shadcn/ui for the docs site.
+
+## Limits and next steps
+
+PostgreSQL only; no database writes by design; the PyPI release and MCP Registry listing are ready but not yet published; the natural-language task evaluation needs an API key.
