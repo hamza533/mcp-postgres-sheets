@@ -7,7 +7,7 @@ public API: breaking changes to them only happen in a major version.
 
 ## [Unreleased]
 
-## [0.1.0] – 2026-12-01
+## [0.1.0] – 2026-12-15
 
 ### Added
 - Postgres tools: `postgres_list_tables`, `postgres_describe_table`, `postgres_query` with layered
