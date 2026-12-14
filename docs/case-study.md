@@ -39,4 +39,4 @@ Python 3.12, official MCP SDK (FastMCP), psycopg 3, sqlglot, Google Sheets API, 
 
 ## Limits and next steps
 
-PostgreSQL only; no database writes by design; the PyPI release and MCP Registry listing are ready but not yet published; the natural-language task evaluation needs an API key.
+PostgreSQL only; no database writes by design; 0.1.0 is published on PyPI and listed in the MCP Registry, but there is no hosted demo endpoint yet; the natural-language task evaluation needs an API key.
