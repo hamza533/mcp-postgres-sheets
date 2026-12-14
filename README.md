@@ -7,15 +7,15 @@
 
 An open-source [Model Context Protocol](https://modelcontextprotocol.io) server for **PostgreSQL** and **Google Sheets**, for Claude Desktop, Claude Code, Cursor and ChatGPT. Local over stdio, or remote over Streamable HTTP behind your own OAuth identity provider.
 
-[Quick start](#quick-start) · [Showcase video](showcase/) · [Docs site](site/) · [Architecture](docs/architecture.md) · [Security model](#security-model) · [Results](#results) · [Case study](docs/case-study.md)
+[Quick start](#quick-start) · [Showcase video](showcase/) · [Docs site](https://mcp-postgres-sheets.vercel.app) · [Architecture](docs/architecture.md) · [Security model](#security-model) · [Results](#results) · [Case study](docs/case-study.md)
 
 [![Showcase video: PG Sheets MCP in 71 seconds](showcase/cover.png)](showcase/)
 
 ```bash
-uvx --from git+https://github.com/hamza533/mcp-postgres-sheets mcp-postgres-sheets
+uvx mcp-postgres-sheets
 ```
 
-> The PyPI release is on its way; after it, this becomes `uvx mcp-postgres-sheets`.
+On [PyPI](https://pypi.org/project/mcp-postgres-sheets/), in the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.hamza533/mcp-postgres-sheets) and as a container image (`ghcr.io/hamza533/mcp-postgres-sheets:0.1.0`).
 
 ## What it does
 

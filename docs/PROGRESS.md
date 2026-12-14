@@ -1,9 +1,10 @@
 # PROGRESS – handoff log
 
 ## Status
-**Current milestone:** M9 – Final check. All engineering work is done and verified locally; what remains
-needs the owner's accounts (GitHub, PyPI, Google Cloud, Gemini, Vercel) or a human at the keyboard
-(GIF/video, Stitch). The repo is on GitHub (hamza533/mcp-postgres-sheets) and CI is green on `main`.
+**Current milestone:** released. **0.1.0 shipped on 2026-12-15:** on PyPI (`uvx mcp-postgres-sheets`), GHCR
+(`ghcr.io/hamza533/mcp-postgres-sheets:0.1.0`), the MCP Registry (`io.github.hamza533/mcp-postgres-sheets`) and as a
+GitHub Release; website live at https://mcp-postgres-sheets.vercel.app; showcase video + screenshots in `showcase/`.
+What remains needs the owner's accounts (Gemini, Google Cloud, Render/Neon/an OIDC provider for a hosted demo).
 
 | # | Milestone | Status |
 |---|---|---|
@@ -23,9 +24,10 @@ needs the owner's accounts (GitHub, PyPI, Google Cloud, Gemini, Vercel) or a hum
 2. **Stitch designs:** done — all six screens and the design system are in `docs/ui/` and the site follows them. Optional: delete the stray "Prototype" screen on the Stitch canvas (created by an accidental click on 2026-11-25).
 3. **Gemini key:** free key from https://aistudio.google.com/apikey → `GEMINI_API_KEY=` in `.env` → `make eval` (≈20 min, throttled) → put the task-success number in README "Results" and docs/case-study.md.
 4. **Google service account:** create one, enable the Sheets API, import `sample_data/sheets/*.csv` into a new sheet (tabs `Leads`, `Targets`, `Notes`), share it with the service-account email, set `GOOGLE_SERVICE_ACCOUNT_JSON` + `ALLOWED_SHEET_IDS`, and try `sheets_read_range` once against real Google.
-5. **PyPI + release:** add the pending trusted publisher and the `pypi` environment (RELEASING.md), then tag `v0.1.0` (or bump to `1.0.0` first). Set `PUBLISH_MCP_REGISTRY=true` when ready to be listed; submit to one or two directories.
-6. **Vercel:** import the repo with Root Directory `site` (site/README.md).
-7. **Demo:** record the GIF (`docs/images/demo.gif`, linked at the top of README) and a 60–90 s video of Claude Desktop and Cursor using the sample database.
+5. **PyPI + release:** done — trusted publisher on PyPI, `v0.1.0` tagged 2026-12-15, release.yml published PyPI, GHCR, GitHub Release and the MCP Registry listing. Next releases: bump versions, add a CHANGELOG section, tag (RELEASING.md). Optional: submit to one or two MCP directories.
+6. **Vercel:** done — https://mcp-postgres-sheets.vercel.app (team `hamza-c453`, Root Directory `site`). Keep the dashboard's Output Directory override **off** and `outputDirectory` out of `site/vercel.json` (it breaks the Next.js static export build). The merge of the release didn't auto-trigger a production deploy; if `main` merges stop showing up, check the Vercel ↔ GitHub link or use Deployments → ⋯ → Create Deployment. Turn on Vercel 2FA.
+7. **Demo:** showcase video (71 s, non-technical) and screenshots done in `showcase/`. Still open: a short GIF of Claude Desktop using the sample database (`docs/images/demo.gif`, top of README).
+8. **Hosted demo (optional):** `render.yaml` runs the GHCR image on Render; it needs a Neon database seeded with `sample_data/` and the read-only role from `deploy/sql/`, an OIDC provider for `OAUTH_ISSUER` + `OAUTH_AUDIENCE` (`TRANSPORT=http` refuses to start without them) and `PUBLIC_URL`.
 
 ## Acceptance criteria (SPEC §8)
 - [~] `uvx mcp-postgres-sheets` (stdio) works in Claude Desktop and Cursor using the README config — `uvx` install from the built wheel verified, stdio verified with the SDK client and MCP Inspector; the GUI run + screenshots/GIF are owner steps.
@@ -33,14 +35,14 @@ needs the owner's accounts (GitHub, PyPI, Google Cloud, Gemini, Vercel) or a hum
 - [x] With `READ_ONLY=true`, write tools don't appear in `tools/list` (tests + stdio e2e + safety cases).
 - [x] Safety suite passes 100 % (73/73) — runs in CI on every push.
 - [x] Every tool call produces one audit line (incl. rejected, invalid and unknown-tool calls).
-- [ ] Published to PyPI and listed in the MCP Registry — pipeline ready (release.yml, server.json); needs owner accounts.
+- [x] Published to PyPI and listed in the MCP Registry — 0.1.0 on 2026-12-15; `uvx mcp-postgres-sheets --version` from PyPI verified.
 - [x] Tested with the MCP Inspector, steps documented (docs/inspector.md).
 - [x] Production readiness per §4a: idempotent write tools · per-caller rate limit · `/health` + `/ready` · trusted publishing configured · Playwright smoke test · Bicep validates in CI · README "Production deployment" with Entra ID setup, network notes and a monthly cost estimate.
-- [~] Website builds as a static export ✓, tools reference generated from `tools/list` and CI fails if stale ✓; matches `docs/ui/` ✓ (all six Stitch screens); deployed on Vercel — owner step.
+- [~] Website builds as a static export ✓, tools reference generated from `tools/list` and CI fails if stale ✓; matches `docs/ui/` ✓ (all six Stitch screens); deployed on Vercel ✓ (https://mcp-postgres-sheets.vercel.app).
 - [x] `shadcn` in `.mcp.json`; `neon` not added (self-host example not tested on Neon).
 - [~] CONVENTIONS §8 — see below.
 - [x] AGENTS.md "Gotchas" lists the read-only role, hidden write tools, Keycloak test-only, safety suite at 100 %.
-- [~] "Live demo" = the PyPI package + GIF/video — package builds and installs; publishing and recording are owner steps. README explains why there is no hosted endpoint.
+- [x] "Live demo" = the PyPI package + video — package published; showcase video in `showcase/`. README explains why there is no hosted endpoint.
 
 ## Done checklist (CONVENTIONS §8)
 - [~] Every SPEC acceptance criterion passes — the open items above all need owner accounts or recording.
@@ -81,3 +83,4 @@ needs the owner's accounts (GitHub, PyPI, Google Cloud, Gemini, Vercel) or a hum
 - 2026-11-23 – Claude Code – pushed to GitHub; fixed setup-uv tag (no floating v10) and two Prettier misses; CI green.
 - 2026-11-25 – Claude Code – site aligned with the Stitch design system (Inter/JetBrains Mono, grouped docs shell, dark code blocks, callouts, pills); Quick Start matches the exported screen.
 - 2026-11-25 – Claude Code – exported the remaining five Stitch screens; home, security, tools, configuration and changelog rebuilt to match them.
+- 2026-12-15 – Claude Code – deployment: showcase video + screenshots in `showcase/` (#27); release PR #15 merged (CHANGELOG 0.1.0 dated 2026-12-15); Vercel fixed (dashboard Output Directory override off) and live; PyPI pending trusted publisher added; `v0.1.0` tagged → PyPI, GHCR, GitHub Release, MCP Registry all published and verified; README/case study/PROGRESS updated with live links.
