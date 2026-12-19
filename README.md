@@ -51,7 +51,6 @@ From the committed evaluation ([`eval/results.md`](eval/results.md), reproduce w
 | Measure | Result |
 |---|---|
 | Safety suite: attack and misuse attempts stopped | **73 / 73** (DDL/DML, multi-statement, CTE tricks, comment injection, `pg_sleep` and other unsafe functions, catalog access, huge results, runaway queries, Sheets allow-list, hidden write tools, OAuth scopes) |
-| Natural-language tasks completed (Gemini Flash, tool calling) | *pending — needs a free `GEMINI_API_KEY`; 20 tasks are ready in [`eval/tasks.py`](eval/tasks.py)* |
 | Latency p50 / p95, slowest tool (`postgres_describe_table`) | 26 ms / 30 ms (in-process MCP session, sample DB) |
 | Latency p50 / p95, top-5-revenue join query | 12 ms / 15 ms |
 | Remote mode end-to-end (real Keycloak) | 13 / 13 checks ([`scripts/remote_smoke.py`](scripts/remote_smoke.py)) |
@@ -193,15 +192,6 @@ At ~2 million calls/month with 2–3 busy replicas, expect roughly $60–100/mon
 **Security summary:** Entra ID bearer tokens validated against JWKS (signature, issuer, audience, expiry; asymmetric algorithms only) · per-tool scopes · read-only role + READ ONLY transactions + sqlglot check + allow-lists · secrets only in Key Vault via managed identity · non-root container with pinned base image and Trivy scan in CI · HTTPS-only ingress · structured audit log with redacted arguments in Log Analytics · CodeQL, Dependabot, trusted publishing, SBOM and provenance in the supply chain.
 
 **Self-hosting elsewhere:** [`render.yaml`](render.yaml) runs remote mode on Render with a read-only role on Neon and any OIDC provider (Auth0, Entra ID, Keycloak). There is no hosted public endpoint: it would need an always-on identity provider, which doesn't fit a $0 budget.
-
-## Limitations & next steps
-
-- **Postgres only.** MySQL / SQL Server would be a welcome contribution (the safety layers map directly).
-- **No database writes**, by design.
-- **Idempotency of Sheets appends** relies on Sheets developer metadata: the append and the marker are two API calls, and Google caps metadata per spreadsheet — fine for assistant-driven writes, not for bulk loading.
-- **Rate limit is per replica**; use a gateway for a strict global limit.
-- **HubSpot** and other SaaS sources belong in separate servers.
-- Next: a natural-language task-success number in the README (run `make eval` with a Gemini key), and MCP Registry listing on the first release.
 
 ## License
 

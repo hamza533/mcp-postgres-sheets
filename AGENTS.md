@@ -57,3 +57,7 @@ docs/                      SPEC, CONVENTIONS, PROGRESS, DECISIONS, architecture,
 - `site/src/data/` is generated: never edit it by hand (Prettier ignores it; CI compares it byte-for-byte).
 - shadcn 4.x `CommandDialog` does not wrap its children in `<Command>` — do it yourself or cmdk crashes on open.
 - Windows + Git Bash: `scripts/uvd.sh` sets `MSYS_NO_PATHCONV=1`; keep LF line endings (`.gitattributes`) or the Postgres init script breaks.
+
+## Public-facing docs
+
+README.md and docs/case-study.md are read by recruiters and clients. Keep them to what the project does and what it has proven. Open items, known limits, pending evaluations and next steps go in docs/PROGRESS.md (section "Open items and known limits"), not in the README or the case study.

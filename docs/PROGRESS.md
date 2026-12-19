@@ -84,3 +84,24 @@ What remains needs the owner's accounts (Gemini, Google Cloud, Render/Neon/an OI
 - 2026-11-25 – Claude Code – site aligned with the Stitch design system (Inter/JetBrains Mono, grouped docs shell, dark code blocks, callouts, pills); Quick Start matches the exported screen.
 - 2026-11-25 – Claude Code – exported the remaining five Stitch screens; home, security, tools, configuration and changelog rebuilt to match them.
 - 2026-12-15 – Claude Code – deployment: showcase video + screenshots in `showcase/` (#27); release PR #15 merged (CHANGELOG 0.1.0 dated 2026-12-15); Vercel fixed (dashboard Output Directory override off) and live; PyPI pending trusted publisher added; `v0.1.0` tagged → PyPI, GHCR, GitHub Release, MCP Registry all published and verified; README/case study/PROGRESS updated with live links.
+
+## Open items and known limits
+
+Moved out of the public README and case study on 2026-12-19, so those stay focused on what the project does and has proven. Keep this list current; it is for development, not for readers of the README.
+
+### From README: Limitations & next steps
+
+- **Postgres only.** MySQL / SQL Server would be a welcome contribution (the safety layers map directly).
+- **No database writes**, by design.
+- **Idempotency of Sheets appends** relies on Sheets developer metadata: the append and the marker are two API calls, and Google caps metadata per spreadsheet — fine for assistant-driven writes, not for bulk loading.
+- **Rate limit is per replica**; use a gateway for a strict global limit.
+- **HubSpot** and other SaaS sources belong in separate servers.
+- Next: a natural-language task-success number in the README (run `make eval` with a Gemini key), and MCP Registry listing on the first release.
+
+### From README results table
+
+Natural-language task-success eval (20 tasks in eval/tasks.py) not yet run: needs a GEMINI_API_KEY.
+
+### From docs/case-study.md: Limits and next steps
+
+PostgreSQL only; no database writes by design; 0.1.0 is published on PyPI and listed in the MCP Registry, but there is no hosted demo endpoint yet; the natural-language task evaluation needs an API key.

@@ -2,7 +2,7 @@
 
 **An open-source Model Context Protocol server that lets Claude, ChatGPT and Cursor answer questions from a company's database and spreadsheets, without the power to change or leak data.**
 
-Open source (MIT) · designed and built by Hamza Alam Khan with an AI-assisted workflow (Claude Code) · Nov 2026 · [README](../README.md) · [Evaluation](../eval/results.md) · [Decisions](DECISIONS.md)
+Open source (MIT) · designed and built by Hamza Alam Khan · [README](../README.md) · [Evaluation](../eval/results.md) · [Decisions](DECISIONS.md)
 
 ## The problem
 
@@ -29,6 +29,7 @@ An MCP server with 8 tools for PostgreSQL and Google Sheets. It runs locally ove
 ## Results
 
 - 73/73 attack and misuse attempts blocked in the CI safety suite
+- Published: 0.1.0 on [PyPI](https://pypi.org/project/mcp-postgres-sheets/), in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.hamza533/mcp-postgres-sheets) and as a container image on GHCR
 - 236 pytest tests (unit, real Postgres, MCP protocol, stdio, HTTP with OAuth) and 18 Playwright tests
 - Remote mode verified end to end with a real identity provider: 13/13 checks
 - Latency p50/p95: 26/30 ms for the slowest tool, 12/15 ms for a top-5-revenue join
@@ -37,6 +38,6 @@ An MCP server with 8 tools for PostgreSQL and Google Sheets. It runs locally ove
 
 Python 3.12, official MCP SDK (FastMCP), psycopg 3, sqlglot, Google Sheets API, Pydantic v2, PyJWT, Docker, GitHub Actions (CI, CodeQL, Trivy, trusted publishing), Azure Container Apps with Key Vault and managed identity (Bicep), Next.js and shadcn/ui for the docs site.
 
-## Limits and next steps
+## How it's delivered
 
-PostgreSQL only; no database writes by design; 0.1.0 is published on PyPI and listed in the MCP Registry, but there is no hosted demo endpoint yet; the natural-language task evaluation needs an API key.
+Install with one command (`uvx mcp-postgres-sheets`) and add it to Claude, Cursor or ChatGPT. Runs locally over stdio for a single user, or as a stateless HTTPS service behind the company's identity provider (Entra ID, Okta, Auth0, Keycloak). Ships as a Docker image with CI that runs CodeQL and Trivy security scans; the Azure profile (Bicep) runs on Container Apps with Key Vault and managed identity.
